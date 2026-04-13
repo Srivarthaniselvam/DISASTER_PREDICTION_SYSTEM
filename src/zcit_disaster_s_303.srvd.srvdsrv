@@ -1,0 +1,9 @@
+@EndUserText.label: 'SERVICE'
+define service Zcit_disaster_s_303 {
+  expose ZCIT_DIS_CH_303    as DisasterAlert;
+  expose ZCIT_DIS_CI_303    as SensorReading;
+  expose ZCIT_I_TYPE_VH_303 as TypeVH;
+  expose ZCIT_I_RISK_VH_303 as RiskVH;
+  expose ZCIT_I_STAT_VH_303 as StatusVH;
+  expose ZCIT_I_UOM_VH_303  as UomVH;
+}

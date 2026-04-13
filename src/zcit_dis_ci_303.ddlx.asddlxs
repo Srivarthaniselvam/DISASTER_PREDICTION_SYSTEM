@@ -1,0 +1,55 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Sensor Reading',
+    typeNamePlural: 'Sensor Readings',
+    title: { type: #STANDARD, value: 'SensorName' }
+  }
+}
+annotate view ZCIT_DIS_CI_303 with
+{
+  @UI.facet: [
+    { id: 'idSensorInfo', 
+      type: #IDENTIFICATION_REFERENCE, 
+      label: 'Reading Details', 
+      position: 10 }
+  ]
+
+  @UI.hidden: true
+  SensorUuid;
+
+  @UI.hidden: true
+  ParentUuid;
+
+  @UI: { lineItem:       [ { position: 10, label: 'Sensor Name' } ],
+         identification: [ { position: 10, label: 'Sensor Name' } ] }
+  SensorName;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Value' } ],
+         identification: [ { position: 20, label: 'Reading Value' } ] }
+  ReadingValue;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Unit' } ],
+         identification: [ { position: 30, label: 'Unit of Measure' } ] }
+  Uom;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Temperature' } ],
+         identification: [ { position: 40, label: 'Temperature' } ] }
+  Temperature;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Humidity' } ],
+         identification: [ { position: 50, label: 'Humidity' } ] }
+  Humidity;
+
+  @UI: { lineItem:       [ { position: 60, label: 'Battery (%)' } ],
+         identification: [ { position: 60, label: 'Battery Level' } ] }
+  BatteryLevel;
+
+  @UI: { lineItem:       [ { position: 70, label: 'Time' } ],
+         identification: [ { position: 70, label: 'Timestamp' } ] }
+  ReadingTimestamp;
+
+  @UI: { lineItem:       [ { position: 80, label: 'Outlier?' } ],
+         identification: [ { position: 80, label: 'Is Outlier' } ] }
+  IsOutlier;
+}

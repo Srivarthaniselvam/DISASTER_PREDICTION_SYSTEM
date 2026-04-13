@@ -1,0 +1,57 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Disaster Alert',
+    typeNamePlural: 'Disaster Alerts',
+    title: { type: #STANDARD, value: 'DisasterType' },
+    description: { value: 'LocationName' }
+  }
+}
+annotate view ZCIT_DIS_CH_303 with
+{
+  @UI.facet: [
+    { id: 'idHeader', type: #COLLECTION, label: 'Alert Information', position: 10 },
+    { id: 'idIdentification', parentId: 'idHeader', type: #IDENTIFICATION_REFERENCE, label: 'General Details', position: 10 },
+    
+    /* FIX: Changed targetData_Region to targetQualifier */
+    { id: 'idTechnical', parentId: 'idHeader', type: #FIELDGROUP_REFERENCE, label: 'Technical Details', position: 20, targetQualifier: 'TechGroup' },
+    
+    { id: 'idSensors', type: #LINEITEM_REFERENCE, label: 'Sensor Measurements', position: 30, targetElement: '_Sensors' }
+  ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'Type' } ],
+         identification: [ { position: 10, label: 'Disaster Type' } ],
+         selectionField: [ { position: 10 } ] }
+  DisasterType;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Location' } ],
+         identification: [ { position: 20, label: 'Location Name' } ] }
+  LocationName;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Risk Level' } ],
+         identification: [ { position: 30, label: 'Risk Level' } ] }
+  RiskLevel;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Status' } ],
+         identification: [ { position: 40, label: 'Current Status' } ] }
+  Status;
+
+  /* MISSING FIELDS: Assigned to the Technical Field Group */
+  @UI.fieldGroup: [{ qualifier: 'TechGroup', position: 10, label: 'Critical Value' }]
+  CriticalValue;
+
+  @UI.fieldGroup: [{ qualifier: 'TechGroup', position: 20, label: 'Latitude' }]
+  Latitude;
+
+  @UI.fieldGroup: [{ qualifier: 'TechGroup', position: 30, label: 'Longitude' }]
+  Longitude;
+
+  @UI: { identification: [ { position: 50 } ] }
+  RiskScore;
+
+  @UI: { identification: [ { position: 60 } ] }
+  Description;
+
+  @UI.hidden: true
+  AlertUuid;
+}

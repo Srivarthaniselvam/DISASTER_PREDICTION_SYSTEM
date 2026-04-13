@@ -1,0 +1,77 @@
+unmanaged implementation in class zbp_cit_dis_ih_303 unique;
+strict ( 2 );
+with draft; // Enables Draft features
+
+define behavior for ZCIT_DIS_IH_303 alias Disaster
+draft table zcit_dis_d_303 // You must create this table in the dictionary
+lock master
+total etag Lastchangedat
+authorization master ( instance )
+etag master Locallastchangedat
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  association _Sensors { create; with draft; }
+
+  field ( readonly, numbering : managed ) AlertUuid;
+  field ( readonly ) Localcreatedat, Localcreatedby, Locallastchangedat, Locallastchangedby, Lastchangedat;
+
+  // Mapping CDS names to DB Table fields
+  mapping for zcit_dis_hd_303
+  {
+    AlertUuid          = alert_uuid;
+    DisasterType       = disaster_type;
+    Description        = description;
+    LocationName       = location_name;
+    Latitude           = latitude;
+    Longitude          = longitude;
+    RiskScore          = risk_score;
+    RiskLevel          = risk_level;
+    CriticalValue      = critical_value;
+    Status             = status;
+    SeverityColor      = severity_color;
+    Localcreatedby     = localcreatedby;
+    Localcreatedat     = localcreatedat;
+    Locallastchangedby = locallastchangedby;
+    Locallastchangedat = locallastchangedat;
+    Lastchangedat      = lastchangedat;
+  }
+
+  // Draft Actions
+  draft action Edit;
+  draft action Activate;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+}
+
+define behavior for ZCIT_DIS_II_303 alias Sensors
+draft table zcit_dis_i_303 // You must create this table in the dictionary
+lock dependent by _Disaster
+authorization dependent by _Disaster
+{
+  update;
+  delete;
+
+  association _Disaster { with draft; }
+
+  field ( readonly, numbering : managed ) SensorUuid;
+  field ( readonly ) ParentUuid;
+
+  mapping for zcit_dis_im_303
+  {
+    SensorUuid        = sensor_uuid;
+    ParentUuid        = parent_uuid;
+    SensorName        = sensor_name;
+    ReadingValue      = reading_value;
+    Uom               = uom;
+    Temperature       = temperature;
+    Humidity          = humidity;
+    BatteryLevel      = battery_level;
+    ReadingTimestamp  = reading_timestamp;
+    IsOutlier         = is_outlier;
+
+  }
+}
